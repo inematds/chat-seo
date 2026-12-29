@@ -26,7 +26,7 @@ CLAUDE.md, AGENTS.md     regras que a IA lê ao abrir a pasta
 kit/ciclo.py             perguntar, relatorio, mudanca, mudancas
 kit/ler.py               quanto texto um robô vê numa página
 exemplo/                 padaria inventada e respostas prontas
-testes/test_kit.py       31 testes
+testes/test_kit.py       33 testes
 ```
 
 ## 4. Passos
@@ -54,7 +54,7 @@ Conferência: `python3 -m unittest testes.test_kit.LerIAs` → `OK`
 ### Passo 3: contar direito
 🤖 Claude Code.
 
-> Escreva o relatorio. O número principal usa só perguntas sem o nome da empresa. Compare nomes sem acento e como palavra inteira. Compare endereço pelo domínio, não por pedaço de texto. Liste as páginas citadas quando a empresa não apareceu, primeiro as que vieram com concorrente, e deixe fora as páginas iniciais. Falha não entra na conta.
+> Escreva o relatorio. O número principal usa só perguntas sem o nome da empresa. Compare nomes sem acento e como palavra inteira. Compare endereço pelo domínio, não por pedaço de texto. Liste as páginas citadas quando a empresa não apareceu, primeiro as que vieram com concorrente, e deixe fora as páginas iniciais. Falha não entra na conta. Mostre também os nomes que a IA destacou e ninguém cadastrou.
 
 Conferência: `python3 -m unittest testes.test_kit.Marcar testes.test_kit.Resumo` → `OK`
 

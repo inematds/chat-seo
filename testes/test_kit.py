@@ -101,6 +101,10 @@ class Resumo(unittest.TestCase):
         s = c.resumir(NEG, rodada("2026-01-01", [resp("A Rival é boa.")], ps))
         self.assertEqual((s["concorrentes"]["Rival"], s["por_pergunta"]["p1"]["concorrentes"]["Rival"]), (0, 1))
 
+    def test_nome_que_ninguem_cadastrou_aparece(self):
+        rs = [resp("Vá na **Clínica Nova** e na **Rival**. **Dica: ligue antes** **Ponto fraco**"), resp("**Ponto fraco** [Clínica Nova](https://x.com/a)"), resp("**Só Uma Vez**")]
+        self.assertEqual(c.resumir(NEG, rodada("2026-01-01", rs))["novos"], [("Clínica Nova", 2)])
+
     def test_falha_nao_entra_na_conta(self):
         s = c.resumir(NEG, rodada("2026-01-01", [resp("Rival"), resp("", erro="x")]))
         self.assertEqual((s["geral"]["n"], s["falhas"]), (1, 1))
@@ -165,6 +169,13 @@ class Comandos(unittest.TestCase):
         r = self.sim("2026-01-01")
         self.assertEqual(r.returncode, 2)
         self.assertIn("--substituir", r.stderr)
+
+    def test_sem_escolha_usa_a_ia_instalada(self):
+        for tem_ia, esperado in ({"codex"}, ["codex"]), ({"claude", "codex"}, ["claude"]):
+            with mock.patch.object(c.shutil, "which", lambda x: x if x in tem_ia else None), \
+                 mock.patch.object(c, "coletar", side_effect=lambda ps, ias, *a: [resp("oi", ia=ias[0])]) as col:
+                c.main(["perguntar", "--teste", "--pasta", str(self.p)])
+            self.assertEqual(col.call_args[0][1], esperado)
 
     def test_ia_calada_sai_com_1(self):
         (self.p / "s.json").write_text("{}")

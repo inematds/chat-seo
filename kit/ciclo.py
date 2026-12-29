@@ -4,6 +4,7 @@
 Uso (na pasta do projeto):
   python3 kit/ciclo.py conferir                         confere negocio.json e perguntas.csv
   python3 kit/ciclo.py perguntar [--ias claude,codex] [--vezes 3] [--prioridade alta] [--teste]
+                                                        sem --ias: usa o claude; se não houver, o codex
   python3 kit/ciclo.py relatorio [--rodada AAAA-MM-DD]   grava relatorios/<rodada>.md e .html
   python3 kit/ciclo.py mudanca "o que mudou" --perguntas p01,p02 [--data AAAA-MM-DD]
   python3 kit/ciclo.py mudancas                          diz o que valeu, só depois de 2 rodadas
@@ -24,6 +25,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -250,6 +252,27 @@ def marcar(negocio, resp):
             "citadas": citadas, "lidas": resp["lidas"], "buscou": bool(resp["lidas"])}
 
 
+DESTAQUE = re.compile(r"\*\*([^*\n]{2,60})\*\*|\[([^\]\n]{2,60})\]\(https?://")
+
+
+def nome_proprio(n):
+    """'Brasa Agents', 'IBM SkillsBuild' e 'ValorFinal' passam; 'Ponto fraco', 'Idioma' e 'Para iniciantes' não."""
+    ps = n.split()
+    if not n[:1].isupper() or len(ps) > 5 or re.search(r"[?!:,;]|^\d", n):
+        return False
+    return any(p[:1].isupper() for p in ps[1:]) or any(ch.isupper() for ch in ps[0][1:])
+
+
+def nomes_em_destaque(texto):
+    """Nomes que a resposta pôs em negrito ou como texto de link: pista de empresa que você não cadastrou."""
+    achados = {}
+    for m in DESTAQUE.finditer(texto):
+        n = re.sub(r"[\[\]*]|\(https?.*", "", m[1] or m[2]).strip(" .:–—-")
+        if nome_proprio(n):
+            achados.setdefault(norm(n), n)
+    return achados
+
+
 def rodadas(pasta):
     return sorted((pasta / "rodadas").glob("????-??-??.json"))
 
@@ -284,6 +307,14 @@ def resumir(negocio, rodada):
                            "lidas": Counter(u for x in fora for u in set(x["lidas"]) - set(x["citadas"]))}
     lacunas = sorted((p for p in por_pergunta.values() if p["sem_nome"] and p["n"] and p["apareceu"] < p["n"]),
                      key=lambda p: (pct(p["apareceu"], p["n"]), PRIORIDADES.index(p["prioridade"]), p["id"]))
+    # nomes que a IA destacou e ninguém cadastrou, em quantas respostas cada um aparece
+    novos, grafia = Counter(), {}
+    conhecidos = [x for e in [negocio, *negocio["concorrentes"]] for x in nomes(e)]
+    for x in livres:
+        for k, n in nomes_em_destaque(x["texto"]).items():
+            if not any(tem(k, z) for z in conhecidos):
+                novos[k] += 1
+                grafia.setdefault(k, n)
     # páginas para entrar: citadas quando você não apareceu; primeiro as que vieram junto com um concorrente
     alvos = defaultdict(lambda: {"vezes": 0, "com_concorrente": 0, "perguntas": set()})
     donos = negocio["sites"] + [s for c in negocio["concorrentes"] for s in c.get("sites", [])]
@@ -301,6 +332,7 @@ def resumir(negocio, rodada):
     citados = {i: {c["nome"] for c in negocio["concorrentes"] if traz_nome(c, p["pergunta"])} for i, p in ps.items()}
     return {"geral": conta(livres), "por_ia": por_ia, "por_pergunta": por_pergunta, "lacunas": lacunas,
             "concorrentes": Counter(c for x in livres for c in x["concorrentes"] if c not in citados[x["id"]]),
+            "novos": [(grafia[k], n) for k, n in novos.most_common() if n >= 2][:12],
             "alvos": sorted(alvos.items(), key=lambda kv: (-kv[1]["com_concorrente"], -kv[1]["vezes"], kv[0])),
             "nossas": Counter(u for x in ok for u in x["citadas"] if any(pertence(u, s) for s in negocio["sites"])),
             "sem_busca": sum(1 for x in livres if not x["buscou"]),
@@ -370,7 +402,11 @@ def relatorio_md(negocio, rodada, s, anterior, mudancas):
     L += ["", "## Quem aparece", "", "| Nome | Respostas |", "|---|---|"]
     for n, v in sorted([(f"**{nome}**", g["apareceu"]), *s["concorrentes"].items()], key=lambda kv: -kv[1]):
         L.append(f"| {n} | {v} de {g['n']} |")
-    L += ["", "Concorrente que a própria pergunta já citava não entra nesta tabela."]
+    L += ["", "Só entram aqui os concorrentes do negocio.json, e não conta quando a própria pergunta já citava o nome."]
+    if s["novos"]:
+        L += ["", "**Outros nomes que a IA destacou** (confira: nem todos são empresas). Se for concorrente, ponha no "
+              "negocio.json e gere o relatório de novo; as respostas guardadas são recontadas.", ""]
+        L += [f"- {n}: {v} respostas" for n, v in s["novos"]]
     L += ["", "## Pergunta por pergunta", "", "| | Pergunta | Tipo | Você | Concorrentes |", "|---|---|---|---|---|"]
     for p in s["por_pergunta"].values():
         conc = ", ".join(f"{c} ({n})" for c, n in p["concorrentes"].most_common(4)) or "—"
@@ -382,7 +418,7 @@ def relatorio_md(negocio, rodada, s, anterior, mudancas):
         L += [f"- citou: {u} ({n}x)" for u, n in p["citadas"].most_common(5)]
         L += [f"- só leu: {u} ({n}x)" for u, n in p["lidas"].most_common(3)]
         if not p["citadas"] and not p["lidas"]:
-            L.append("- nenhuma página: respondeu de memória")
+            L.append("- nenhuma página registrada: pode ter respondido de memória")
         L.append("")
     if not s["lacunas"]:
         L += ["Nenhuma lacuna nesta rodada.", ""]
@@ -399,7 +435,7 @@ def relatorio_md(negocio, rodada, s, anterior, mudancas):
         L += [f"| {m['data']} | {m['mudanca'].replace('|', '/')} | {v} | {d} |" for m, (v, d) in mudancas]
     L += ["", "## Como ler", "",
           "- A resposta muda a cada vez. Olhe a tendência entre rodadas, nunca uma resposta só.",
-          f"- {s['sem_busca']} de {g['n']} respostas saíram de memória, sem busca. Essas só mudam quando o modelo muda.",
+          f"- {s['sem_busca']} de {g['n']} respostas vieram sem nenhuma página registrada: a IA pode ter respondido de memória.",
           "- Melhorou depois da mudança não prova que foi por causa dela.",
           "- As perguntas são feitas pelo Claude Code e pelo Codex. O cliente no ChatGPT pode ver outra resposta.",
           "- Ninguém garante que uma IA vá indicar você."]
@@ -417,12 +453,13 @@ def relatorio_html(negocio, rodada, s, mudancas):
                   key=lambda x: -x[1])
     lac = "".join(f'<article><h3>{e(p["pergunta"])}</h3><p class="n">você apareceu em {p["apareceu"]} de {p["n"]}</p><ul>'
                   + "".join(f"<li>{e(u.removeprefix('https://'))}</li>" for u, _ in (p["citadas"] or p["lidas"]).most_common(4))
-                  + ("" if p["citadas"] or p["lidas"] else "<li>nenhuma página: respondeu de memória</li>")
+                  + ("" if p["citadas"] or p["lidas"] else "<li>nenhuma página registrada: pode ter respondido de memória</li>")
                   + "</ul></article>" for p in s["lacunas"][:3]) or "<p>Nenhuma lacuna nesta rodada.</p>"
     alv = "".join(f'<li>{e(u.removeprefix("https://"))}{" <em>com concorrente</em>" if x["com_concorrente"] else ""}</li>'
                   for u, x in s["alvos"][:8]) or "<li>nenhuma</li>"
     mud = "".join(f"<tr><td>{e(m['data'])}</td><td>{e(m['mudanca'])}</td><td><b>{e(v)}</b><br>{e(d)}</td></tr>"
                   for m, (v, d) in mudancas)
+    nov = ("<p class='n'>Outros nomes que a IA destacou: " + e(", ".join(f"{n} ({v})" for n, v in s["novos"][:8])) + "</p>") if s["novos"] else ""
     falhas = f"<p class='n'>{s['falhas']} de {s['total']} perguntas falharam e ficaram fora da conta.</p>" if s["falhas"] else ""
     return f"""<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quem a IA indica: {e(negocio['nome'])}</title><style>
@@ -437,7 +474,7 @@ em{{color:#FACC15;font-style:normal;font-size:14px}}table{{width:100%;border-col
 </style><main><p class="n">{e(negocio['nome'])} · rodada de {e(rodada['data'])}</p>
 <h1>Quando o cliente não diz o seu nome, a IA indicou você em</h1><div class="g">{g['apareceu']} de {g['n']}</div>{falhas}
 <h2>Quem a IA indica</h2>{''.join(barra(n, v, g['n'], nos) for n, v, nos in quem)}
-<h2>Onde você some, e o que a IA leu</h2><section class="t">{lac}</section>
+{nov}<h2>Onde você some, e o que a IA leu</h2><section class="t">{lac}</section>
 <h2>Páginas para você entrar</h2><ul>{alv}</ul>
 {'<h2>O que você mudou</h2><table>' + mud + '</table>' if mud else ''}
 <p class="n" style="margin-top:44px">A resposta muda a cada vez: olhe a tendência entre rodadas. Ninguém garante que uma IA vá indicar você.</p>
@@ -465,6 +502,10 @@ def cmd_conferir(a, pasta):
 
 def cmd_perguntar(a, pasta):
     n, ps = ler_negocio(pasta), ler_perguntas(pasta)
+    if a.ias is None:  # sem escolha: a IA que está instalada
+        a.ias = "claude" if a.simular or shutil.which("claude") else "codex" if shutil.which("codex") else ""
+        if not a.ias:
+            raise ErroUso("não achei o claude nem o codex neste computador: instale um deles e faça o login")
     ias = [x.strip() for x in a.ias.split(",") if x.strip()]
     if not ias or set(ias) - set(IAS):
         raise ErroUso(f"--ias aceita: {', '.join(IAS)}")
@@ -551,7 +592,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("conferir", parents=[comum])
     p = sub.add_parser("perguntar", parents=[comum])
-    p.add_argument("--ias", default="claude")
+    p.add_argument("--ias")
     p.add_argument("--vezes", type=int, default=3)
     p.add_argument("--prioridade", choices=PRIORIDADES)
     p.add_argument("--paralelo", type=int, default=3)

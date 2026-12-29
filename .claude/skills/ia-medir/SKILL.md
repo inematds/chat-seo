@@ -12,6 +12,7 @@ description: A rodada da semana. Pergunta às IAs, lê o relatório junto com as
 ## O que dizer
 - **O número:** apareceu em X de N nas perguntas sem o nome da empresa, e quanto era antes.
 - **As mudanças:** use o resultado que o programa deu. "Cedo demais" é cedo demais: não chame de ganho.
+- **Nomes novos:** o relatório lista nomes destacados que ninguém cadastrou. Diga quais são empresas e proponha incluir.
 - **A maior lacuna:** a pergunta de prioridade alta em que a empresa mais some, quem aparece e que páginas a IA citou.
 - IA com mais de 10% de falhas: diga isso primeiro e não conclua nada dela.
 

@@ -39,4 +39,9 @@ Mostre a lista e espere o "sim".
 3. Deu certo: `python3 kit/ciclo.py perguntar` e `python3 kit/ciclo.py relatorio`.
 4. `python3 kit/ler.py <página principal> <2 a 4 páginas que vendem>`: a IA consegue ler o site?
 
+5. Leia as respostas em `rodadas/`. Apareceu empresa que não está em `concorrentes`? Mostre ao dono, inclua as que ele confirmar e gere o
+   relatório de novo: as respostas guardadas são recontadas, sem gastar IA.
+
+Só tem o Codex? O programa usa o que estiver instalado; para escolher, `--ias codex`.
+
 Conte o resultado em até 5 frases, começando por "você apareceu em X de N". Esse é o ponto de partida.
