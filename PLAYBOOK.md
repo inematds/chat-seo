@@ -26,7 +26,7 @@ CLAUDE.md, AGENTS.md     regras que a IA lê ao abrir a pasta
 kit/ciclo.py             perguntar, relatorio, mudanca, mudancas
 kit/ler.py               quanto texto um robô vê numa página
 exemplo/                 padaria inventada e respostas prontas
-testes/test_kit.py       33 testes
+testes/test_kit.py       34 testes
 ```
 
 ## 4. Passos

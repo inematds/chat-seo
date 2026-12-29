@@ -6,7 +6,7 @@
 
 ## Qué es
 
-**Que te recomienden** es un kit gratuito para quien tiene un negocio y quiere saber si la IA dice su nombre cuando un cliente pregunta. Les hace a las IA las preguntas de tu cliente, cuenta en cuántas respuestas apareces, muestra quién aparece en tu lugar y qué páginas leyó la IA. Después te ayuda a corregir: un borrador de tu página, mensajes para las páginas de otros y la verificación de lo que dio resultado. Necesitas la suscripción de Claude Code o de Codex, IA que manejan archivos y ejecutan programas con tu permiso.
+**Que te recomienden** es un kit gratuito para quien tiene un negocio y quiere saber si la IA menciona su nombre cuando un cliente pregunta. Les hace a las IA las preguntas de tu cliente, cuenta en cuántas respuestas apareces, muestra quién aparece en tu lugar y qué páginas leyó la IA. Después te ayuda a corregir: borrador de tu página, mensajes para las páginas de otros y la verificación de lo que dio resultado. Necesitas la suscripción de Claude Code o de Codex, IA que modifican archivos y ejecutan programas con tu permiso.
 
 ## 📖 Guía de uso
 
@@ -14,7 +14,9 @@ Guía completa: **https://inematds.github.io/chat-seo/guia/es/** · Construir de
 
 ## Pídeselo a tu IA
 
-El programa y las skills hablan portugués. Abre Claude Code o Codex en una carpeta tuya y pega:
+Antes de empezar: el programa y las skills hablan portugués.
+
+Abre Claude Code o Codex en una carpeta tuya y pega:
 
 ```text
 Quiero saber si las IA recomiendan mi negocio cuando un cliente pregunta. Usa el kit https://github.com/inematds/chat-seo.
@@ -26,31 +28,31 @@ Al final, dime en cuántas respuestas aparecí, quién apareció en mi lugar y q
 
 ## Cuánto cuesta
 
-La guía y el kit son gratuitos. Para medir, necesitas tener ya una suscripción de Claude Code o de Codex: consulta el precio en el sitio oficial. No hay cobro por pregunta ni clave de API; la medición gasta el límite de uso de tu plan (10 preguntas, 3 veces cada una, son 30 respuestas por IA).
+La guía y el kit son gratuitos. Para medir, necesitas tener ya una suscripción de Claude Code o de Codex: consulta el precio en el sitio oficial. No hay cobro por pregunta ni clave de API; la medición consume el límite de uso de tu plan (10 preguntas, 3 veces cada una, son 30 respuestas por IA).
 
-## Qué incluye el kit
+## Qué trae el kit
 
 Este kit sirve para que descubras a quién recomienda la IA cuando el cliente pregunta y trabajes para ser uno de esos nombres. Para eso, recibes:
 
 **Las piezas principales**
 
-- **[Medidor](kit/ciclo.py)**: les hace las preguntas a las IA, cuenta quién aparece y guarda las páginas leídas y citadas.
-- **[Informe](kit/ciclo.py)**: muestra tu número, quién aparece en tu lugar y las páginas en las que te conviene entrar, en texto y en una página para el navegador.
+- **[Medidor](kit/ciclo.py)**: hace las preguntas a las IA, cuenta quién aparece, señala nombres que no registraste y guarda las páginas leídas y citadas.
+- **[Informe](kit/ciclo.py)**: muestra tu número, quién aparece en tu lugar y las páginas en las que deberías estar, en texto y en una página para el navegador.
 - **[Diario de cambios](kit/ciclo.py)**: guarda lo que cambiaste y solo da el resultado después de dos rondas.
-- **[Lector de página](kit/ler.py)**: dice cuánto texto ve un robot en tu sitio, sin abrir el navegador.
+- **[Lector de páginas](kit/ler.py)**: dice cuánto texto ve un robot en tu sitio, sin abrir el navegador.
 
 **Lo que viene incluido**
 
 - **[Cuatro skills](.claude/skills/)**: `ia-comecar`, `ia-medir`, `ia-corrigir` e `ia-contato`. Una skill es un guion que tu IA sigue.
 - **[Ejemplo completo](exemplo/)**: una panadería inventada, para ver el ciclo entero sin gastar IA.
 - **[Playbook](PLAYBOOK.es.md)**: cómo armar todo desde cero, con los pedidos y las verificaciones.
-- **[Pruebas automáticas](testes/)**: 31 casos que verifican los cálculos del kit.
+- **[Pruebas automáticas](testes/)**: 33 casos que verifican las cuentas del kit.
 
 ## Kits hermanos
 
-- **[Apareça nas IAs](https://inematds.github.io/kit-apareca-nas-ias/guia/es/)**: verifica si los robots de búsqueda y de IA pueden entrar en tu sitio.
-- **[Empresa no ChatGPT](https://inematds.github.io/empresa-no-chatgpt/guia/es/)**: registro de la empresa en la central de ChatGPT.
-- **[Presença na IA](https://inematds.github.io/presenca-na-ia/guia/es/)**: el mismo tema como servicio para otras empresas.
+- **[Aparece en las IA](https://inematds.github.io/kit-apareca-nas-ias/guia/es/)**: verifica si los robots de búsqueda y de IA pueden entrar en tu sitio.
+- **[Empresa en ChatGPT](https://inematds.github.io/empresa-no-chatgpt/guia/es/)**: registro de la empresa en la central de ChatGPT.
+- **[Presencia en la IA](https://inematds.github.io/presenca-na-ia/guia/es/)**: el mismo tema como servicio para otras empresas.
 
 ---
 
@@ -60,7 +62,7 @@ Requisitos previos: Python 3.10 o más reciente (solo la biblioteca estándar) y
 
 ```bash
 git clone https://github.com/inematds/chat-seo && cd chat-seo
-python3 -m unittest discover -s testes      # 31 pruebas, sin IA y sin internet
+python3 -m unittest discover -s testes      # 33 pruebas, sin IA y sin internet
 bash exemplo/rodar.sh                       # el ciclo entero con la panadería inventada
 cp exemplo/negocio.json exemplo/perguntas.csv .   # reemplázalos con tus datos
 python3 kit/ciclo.py conferir
@@ -71,17 +73,17 @@ python3 kit/ciclo.py relatorio
 
 | Opción de `perguntar` | Para qué |
 |---|---|
-| `--ias claude,codex` | elegir las IA (por defecto: `claude`) |
+| `--ias claude,codex` | elegir las IA (sin la opción, usa `claude`; si no está, `codex`) |
 | `--vezes 3` | cuántas veces repetir cada pregunta |
 | `--prioridade alta` | solo las preguntas más importantes |
-| `--teste` | guarda en `testes-rapidos/`, fuera del cálculo |
-| `--substituir` | rehace la ronda de hoy |
+| `--teste` | guarda en `testes-rapidos/`, fuera de la cuenta |
+| `--substituir` | vuelve a hacer la ronda de hoy |
 
-**Archivos de tu negocio** (se quedan solo en tu computadora, el `.gitignore` los protege): `negocio.json`, `perguntas.csv`, `mudancas.csv`, `rodadas/`, `relatorios/`.
+**Archivos de tu negocio** (quedan solo en tu computadora, el `.gitignore` los protege): `negocio.json`, `perguntas.csv`, `mudancas.csv`, `rodadas/`, `relatorios/`.
 
 **Codex limpio:** si tu Codex abre archivos de la computadora antes de responder, la respuesta se descarta, porque sabría quién eres. Inicia una sesión solo para medir: `CODEX_HOME=~/.codex-medir codex login` y ejecuta con `MEDIR_CODEX_HOME=~/.codex-medir`.
 
-**Programar (Linux, todos los lunes a las 8 h):** el programador de tareas no conoce las carpetas de los programas. Búscalas con `which claude python3` y agrégalas al `PATH`.
+**Programar (Linux, todos los lunes a las 8 h):** el programador de tareas no conoce las carpetas de los programas. Revísalas con `which claude python3` y ponlas en el `PATH`.
 
 ```cron
 PATH=/usr/local/bin:/usr/bin:/bin:/home/VOCE/.local/bin
@@ -96,7 +98,7 @@ PATH=/usr/local/bin:/usr/bin:/bin:/home/VOCE/.local/bin
 
 | # | Paso | Comando | Quién |
 |---|---|---|---|
-| 1 | Contar el negocio y aprobar las preguntas | `/ia-comecar` | 🧠 |
+| 1 | Contar de qué trata el negocio y aprobar las preguntas | `/ia-comecar` | 🧠 |
 | 2 | Medir | `python3 kit/ciclo.py perguntar` | ⚙️ |
 | 3 | Leer el informe y elegir hasta tres acciones | `/ia-medir` | 🧠 |
 | 4 | Verificar si la página es legible | `python3 kit/ler.py <endereço>` | ⚙️ |

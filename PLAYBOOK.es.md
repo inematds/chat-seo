@@ -2,9 +2,9 @@
 
 **🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)**
 
-## 1. Qué vas a construir
+## 1. Lo que vas a construir
 
-Un programa que les pregunta a las IA lo que pregunta tu cliente, cuenta a quién recomiendan y te dice si lo que cambiaste dio resultado. Se ejecuta en tu computadora, cada semana.
+Un programa que les pregunta a las IA lo que pregunta tu cliente, cuenta a quiénes recomiendan y dice si lo que cambiaste dio resultado. Corre en tu computadora, cada semana.
 
 ```text
 negocio.json + perguntas.csv → perguntar → rodadas/ → relatorio → tres acciones
@@ -14,8 +14,8 @@ negocio.json + perguntas.csv → perguntar → rodadas/ → relatorio → tres a
 
 ## 2. Antes de empezar
 
-- El programa y las skills hablan portugués.
 - Python 3.10 o más reciente y Claude Code con la sesión iniciada. Codex es opcional.
+- El programa y las skills hablan portugués.
 - Costo: gratis, aparte de la suscripción a la IA que ya tienes. Revisa el precio en el sitio oficial.
 - Probado en Linux, Python 3.12, el 29/12/2026.
 
@@ -27,15 +27,15 @@ CLAUDE.md, AGENTS.md     reglas que la IA lee al abrir la carpeta
 kit/ciclo.py             perguntar, relatorio, mudanca, mudancas
 kit/ler.py               cuánto texto ve un robot en una página
 exemplo/                 panadería inventada y respuestas listas
-testes/test_kit.py       31 pruebas
+testes/test_kit.py       33 pruebas
 ```
 
 ## 4. Pasos
 
 ### Paso 1: la ficha y las preguntas
-🧠 Tú con la IA. Crea `negocio.json` y `perguntas.csv` como en [`exemplo/`](exemplo/). `sites` recibe todo lo que es tuyo; `confunde_com` recibe las empresas de nombre parecido.
+🧠 Tú con la IA. Crea `negocio.json` y `perguntas.csv` como en [`exemplo/`](exemplo/). `sites` recibe todo lo que es tuyo; `confunde_com` recibe empresas de nombre parecido.
 
-> Entrevístame, una pregunta a la vez, y arma negocio.json y perguntas.csv. La mayoría de las preguntas no puede incluir el nombre de la empresa. No completes lo que yo no te diga.
+> Entrevístame, una pregunta a la vez, y arma negocio.json y perguntas.csv. La mayoría de las preguntas no puede incluir el nombre de la empresa. No completes lo que yo no diga.
 
 Verificación: `python3 kit/ciclo.py conferir` → con el ejemplo, `Padaria Sol: 5 perguntas (4 sem o seu nome), 2 concorrentes` (Padaria Sol: 5 preguntas, 4 sin tu nombre, 2 competidores)
 
@@ -55,16 +55,16 @@ Verificación: `python3 -m unittest testes.test_kit.LerIAs` → `OK`
 ### Paso 3: contar bien
 🤖 Claude Code.
 
-> Escribe el relatorio. El número principal usa solo preguntas sin el nombre de la empresa. Compara nombres sin acentos y como palabra completa. Compara direcciones por el dominio, no por un fragmento de texto. Enumera las páginas citadas cuando la empresa no apareció, primero las que vinieron con un competidor, y deja fuera las páginas de inicio. Las fallas no entran en la cuenta.
+> Escribe relatorio. El número principal usa solo preguntas sin el nombre de la empresa. Compara los nombres sin acentos y como palabra completa. Compara las direcciones por el dominio, no por un fragmento de texto. Enumera las páginas citadas cuando la empresa no apareció, primero las que vinieron con un competidor, y deja fuera las páginas de inicio. Las fallas no entran en la cuenta. Muestra también los nombres que la IA destacó y nadie registró.
 
 Verificación: `python3 -m unittest testes.test_kit.Marcar testes.test_kit.Resumo` → `OK`
 
 ### Paso 4: la regla de las dos rondas
 🤖 Claude Code.
 
-> Escribe mudanca y mudancas. Compara la última ronda hasta el día del cambio con las dos más recientes posteriores, en las mismas preguntas e IA. Solo di "melhorou e se manteve" si las dos quedan 10 puntos o más por encima. Menos de dos: "cedo demais".
+> Escribe mudanca y mudancas. Compara la última ronda hasta el día del cambio con las dos más recientes posteriores a él, en las mismas preguntas e IA. Di "melhorou e se manteve" (mejoró y se mantuvo) solo si las dos quedan 10 puntos o más arriba. Con menos de dos: "cedo demais" (demasiado pronto).
 
-Verificación: `bash exemplo/rodar.sh` → `melhorou e se manteve (0% → 67% → 67%)` (mejoró y se mantuvo)
+Verificación: `bash exemplo/rodar.sh` → `melhorou e se manteve (0% → 67% → 67%)`
 
 ### Paso 5: el lector de páginas
 🤖 Claude Code. Cuidado con las etiquetas sin cierre, como `<img>` dentro de `<noscript>`: pueden dejar en cero el conteo de una página normal.
@@ -83,18 +83,18 @@ Verificación: existe `relatorios/<data>.html`, y la primera línea dice en cuá
 
 ## 5. Programar y dar seguimiento
 
-El modelo para el programador de tareas está en el [README](README.es.md#instalación-técnica). El registro queda en `rodada.log`. `perguntar` termina con 1 cuando alguna IA no respondió nada. Para detenerlo, borra la línea en `crontab -e`.
+El modelo del programador de tareas está en el [README](README.es.md#instalación-técnica). El registro queda en `rodada.log`. `perguntar` termina con 1 cuando alguna IA no respondió nada. Para detenerlo, borra la línea en `crontab -e`.
 
 ## 6. Cuando algo salga mal
 
 | Señal | Qué hacer |
 |---|---|
-| `já existe a rodada …` (ya existe la ronda) | usa `--substituir`, o `--teste` si era solo una prueba |
-| `o Codex abriu arquivos do computador` (Codex abrió archivos de la computadora) | inicia una sesión solo para medir (README, "Codex limpio") |
+| `já existe a rodada …` (la ronda ya existe) | usa `--substituir`, o `--teste` si era solo una prueba |
+| `o Codex abriu arquivos do computador` (Codex abrió archivos de la computadora) | inicia sesión solo para medir (README, "Codex limpio") |
 | `não deu nenhuma resposta` (no dio ninguna respuesta) | revisa la sesión y el límite del plan |
 | todas las preguntas incluyen tu nombre | escribe las de quienes todavía no te conocen |
-| un nombre parecido se cuenta como tuyo | pon la otra empresa en `confunde_com` |
+| un nombre parecido se contó como el tuyo | pon la otra empresa en `confunde_com` |
 
 ## 7. Próximos pasos
 
-Conectar otra IA es crear una función que devuelva el texto y las páginas leídas, y sumarla a `MOTORES`. Para atender a otras empresas, usa una carpeta por cliente con `--pasta`.
+Conectar otra IA es crear una función que devuelva el texto y las páginas leídas, y sumarla a `MOTORES`. Para atender otras empresas, usa una carpeta por cliente con `--pasta`.

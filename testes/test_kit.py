@@ -103,7 +103,11 @@ class Resumo(unittest.TestCase):
 
     def test_nome_que_ninguem_cadastrou_aparece(self):
         rs = [resp("Vá na **Clínica Nova** e na **Rival**. **Dica: ligue antes** **Ponto fraco**"), resp("**Ponto fraco** [Clínica Nova](https://x.com/a)"), resp("**Só Uma Vez**")]
-        self.assertEqual(c.resumir(NEG, rodada("2026-01-01", rs))["novos"], [("Clínica Nova", 2)])
+        self.assertEqual(c.resumir(NEG, rodada("2026-01-01", rs))["novos"], [("Clínica Nova", 2), ("Só Uma Vez", 1)])
+
+    def test_resposta_com_pagina_citada_nao_e_de_memoria(self):
+        s = c.resumir(NEG, rodada("2026-01-01", [resp("Veja https://lista.com/a"), resp("Rival")]))
+        self.assertEqual(s["sem_busca"], 1)
 
     def test_falha_nao_entra_na_conta(self):
         s = c.resumir(NEG, rodada("2026-01-01", [resp("Rival"), resp("", erro="x")]))
@@ -159,6 +163,7 @@ class Comandos(unittest.TestCase):
         self.assertIn("melhorou e se manteve (0% → 67% → 67%)", r.stdout)
         h = (self.p / "x/relatorios/2026-12-21.html").read_text(encoding="utf-8")
         self.assertIn("guiadepaes.example", h)
+        self.assertIn("### codex, vez 3", (self.p / "x/relatorios/2026-12-21-respostas.md").read_text(encoding="utf-8"))
 
     def test_nao_mistura_teste_com_rodada(self):
         self.assertEqual(self.sim("2026-01-01", "--teste").returncode, 0)

@@ -35,7 +35,7 @@ Este kit serve para você descobrir quem a IA indica quando o cliente pergunta e
 **As peças principais**
 
 - **[Medidor](kit/ciclo.py)**: faz as perguntas às IAs, conta quem aparece, aponta nomes que você não cadastrou e guarda as páginas lidas e citadas.
-- **[Relatório](kit/ciclo.py)**: mostra o seu número, quem aparece no seu lugar e as páginas para você entrar, em texto e em página para o navegador.
+- **[Relatório](kit/ciclo.py)**: mostra o seu número, quem aparece no seu lugar e as páginas para você entrar, em texto e em página para o navegador, com as respostas inteiras ao lado.
 - **[Diário de mudanças](kit/ciclo.py)**: guarda o que você mudou e só dá o resultado depois de duas rodadas.
 - **[Leitor de página](kit/ler.py)**: diz quanto texto um robô vê no seu site, sem abrir navegador.
 
@@ -44,7 +44,7 @@ Este kit serve para você descobrir quem a IA indica quando o cliente pergunta e
 - **[Quatro skills](.claude/skills/)**: `ia-comecar`, `ia-medir`, `ia-corrigir` e `ia-contato`. Skill é um roteiro que a sua IA segue.
 - **[Exemplo completo](exemplo/)**: uma padaria inventada, para ver o ciclo inteiro sem gastar IA.
 - **[Playbook](PLAYBOOK.md)**: como montar tudo do zero, com os pedidos e as conferências.
-- **[Testes automáticos](testes/)**: 33 casos que conferem as contas do kit.
+- **[Testes automáticos](testes/)**: 34 casos que conferem as contas do kit.
 
 ## Kits irmãos
 
@@ -60,7 +60,7 @@ Pré-requisitos: Python 3.10 ou mais novo (só a biblioteca padrão) e o `claude
 
 ```bash
 git clone https://github.com/inematds/chat-seo && cd chat-seo
-python3 -m unittest discover -s testes      # 33 testes, sem IA e sem internet
+python3 -m unittest discover -s testes      # 34 testes, sem IA e sem internet
 bash exemplo/rodar.sh                       # o ciclo inteiro com a padaria inventada
 cp exemplo/negocio.json exemplo/perguntas.csv .   # troque pelos seus dados
 python3 kit/ciclo.py conferir

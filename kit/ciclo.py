@@ -5,7 +5,7 @@ Uso (na pasta do projeto):
   python3 kit/ciclo.py conferir                         confere negocio.json e perguntas.csv
   python3 kit/ciclo.py perguntar [--ias claude,codex] [--vezes 3] [--prioridade alta] [--teste]
                                                         sem --ias: usa o claude; se não houver, o codex
-  python3 kit/ciclo.py relatorio [--rodada AAAA-MM-DD]   grava relatorios/<rodada>.md e .html
+  python3 kit/ciclo.py relatorio [--rodada AAAA-MM-DD]   grava relatorios/<rodada>.md, .html e -respostas.md
   python3 kit/ciclo.py mudanca "o que mudou" --perguntas p01,p02 [--data AAAA-MM-DD]
   python3 kit/ciclo.py mudancas                          diz o que valeu, só depois de 2 rodadas
 
@@ -249,7 +249,7 @@ def marcar(negocio, resp):
     trocada = not site and any(tem(r, x) for x in negocio.get("confunde_com", []))
     return {"apareceu": any(tem(r, x) for x in nomes(negocio)) and not trocada, "site": site,
             "concorrentes": [c["nome"] for c in negocio["concorrentes"] if any(tem(r, x) for x in nomes(c))],
-            "citadas": citadas, "lidas": resp["lidas"], "buscou": bool(resp["lidas"])}
+            "citadas": citadas, "lidas": resp["lidas"], "com_pagina": bool(resp["lidas"] or citadas)}
 
 
 DESTAQUE = re.compile(r"\*\*([^*\n]{2,60})\*\*|\[([^\]\n]{2,60})\]\(https?://")
@@ -332,10 +332,10 @@ def resumir(negocio, rodada):
     citados = {i: {c["nome"] for c in negocio["concorrentes"] if traz_nome(c, p["pergunta"])} for i, p in ps.items()}
     return {"geral": conta(livres), "por_ia": por_ia, "por_pergunta": por_pergunta, "lacunas": lacunas,
             "concorrentes": Counter(c for x in livres for c in x["concorrentes"] if c not in citados[x["id"]]),
-            "novos": [(grafia[k], n) for k, n in novos.most_common() if n >= 2][:12],
+            "novos": [(grafia[k], n) for k, n in novos.most_common()][:20],
             "alvos": sorted(alvos.items(), key=lambda kv: (-kv[1]["com_concorrente"], -kv[1]["vezes"], kv[0])),
             "nossas": Counter(u for x in ok for u in x["citadas"] if any(pertence(u, s) for s in negocio["sites"])),
-            "sem_busca": sum(1 for x in livres if not x["buscou"]),
+            "sem_busca": sum(1 for x in livres if not x["com_pagina"]),
             "falhas": sum(1 for x in rodada["respostas"] if x["erro"]), "total": len(rodada["respostas"])}
 
 
@@ -403,10 +403,11 @@ def relatorio_md(negocio, rodada, s, anterior, mudancas):
     for n, v in sorted([(f"**{nome}**", g["apareceu"]), *s["concorrentes"].items()], key=lambda kv: -kv[1]):
         L.append(f"| {n} | {v} de {g['n']} |")
     L += ["", "Só entram aqui os concorrentes do negocio.json, e não conta quando a própria pergunta já citava o nome."]
+    L += ["", f"Nome que a IA escreveu sem destaque pode ficar fora daqui. As respostas inteiras estão em {rodada['data']}-respostas.md."]
     if s["novos"]:
         L += ["", "**Outros nomes que a IA destacou** (confira: nem todos são empresas). Se for concorrente, ponha no "
               "negocio.json e gere o relatório de novo; as respostas guardadas são recontadas.", ""]
-        L += [f"- {n}: {v} respostas" for n, v in s["novos"]]
+        L += [f"- {n} ({v}x)" for n, v in s["novos"]]
     L += ["", "## Pergunta por pergunta", "", "| | Pergunta | Tipo | Você | Concorrentes |", "|---|---|---|---|---|"]
     for p in s["por_pergunta"].values():
         conc = ", ".join(f"{c} ({n})" for c, n in p["concorrentes"].most_common(4)) or "—"
@@ -418,7 +419,7 @@ def relatorio_md(negocio, rodada, s, anterior, mudancas):
         L += [f"- citou: {u} ({n}x)" for u, n in p["citadas"].most_common(5)]
         L += [f"- só leu: {u} ({n}x)" for u, n in p["lidas"].most_common(3)]
         if not p["citadas"] and not p["lidas"]:
-            L.append("- nenhuma página registrada: pode ter respondido de memória")
+            L.append("- nenhuma página lida nem citada: pode ter respondido de memória")
         L.append("")
     if not s["lacunas"]:
         L += ["Nenhuma lacuna nesta rodada.", ""]
@@ -435,7 +436,7 @@ def relatorio_md(negocio, rodada, s, anterior, mudancas):
         L += [f"| {m['data']} | {m['mudanca'].replace('|', '/')} | {v} | {d} |" for m, (v, d) in mudancas]
     L += ["", "## Como ler", "",
           "- A resposta muda a cada vez. Olhe a tendência entre rodadas, nunca uma resposta só.",
-          f"- {s['sem_busca']} de {g['n']} respostas vieram sem nenhuma página registrada: a IA pode ter respondido de memória.",
+          f"- {s['sem_busca']} de {g['n']} respostas vieram sem página lida nem citada: a IA pode ter respondido de memória.",
           "- Melhorou depois da mudança não prova que foi por causa dela.",
           "- As perguntas são feitas pelo Claude Code e pelo Codex. O cliente no ChatGPT pode ver outra resposta.",
           "- Ninguém garante que uma IA vá indicar você."]
@@ -453,7 +454,7 @@ def relatorio_html(negocio, rodada, s, mudancas):
                   key=lambda x: -x[1])
     lac = "".join(f'<article><h3>{e(p["pergunta"])}</h3><p class="n">você apareceu em {p["apareceu"]} de {p["n"]}</p><ul>'
                   + "".join(f"<li>{e(u.removeprefix('https://'))}</li>" for u, _ in (p["citadas"] or p["lidas"]).most_common(4))
-                  + ("" if p["citadas"] or p["lidas"] else "<li>nenhuma página registrada: pode ter respondido de memória</li>")
+                  + ("" if p["citadas"] or p["lidas"] else "<li>nenhuma página lida nem citada: pode ter respondido de memória</li>")
                   + "</ul></article>" for p in s["lacunas"][:3]) or "<p>Nenhuma lacuna nesta rodada.</p>"
     alv = "".join(f'<li>{e(u.removeprefix("https://"))}{" <em>com concorrente</em>" if x["com_concorrente"] else ""}</li>'
                   for u, x in s["alvos"][:8]) or "<li>nenhuma</li>"
@@ -480,6 +481,17 @@ em{{color:#FACC15;font-style:normal;font-size:14px}}table{{width:100%;border-col
 <p class="n" style="margin-top:44px">A resposta muda a cada vez: olhe a tendência entre rodadas. Ninguém garante que uma IA vá indicar você.</p>
 </main></html>
 """
+
+
+def respostas_md(rodada):
+    """Todas as respostas, inteiras, para a pessoa conferir com os próprios olhos."""
+    L = [f"# Respostas completas ({rodada['data']})"]
+    for p in rodada["perguntas"]:
+        L += ["", f"## {p['id']}: {p['pergunta']}"]
+        for x in rodada["respostas"]:
+            if x["id"] == p["id"]:
+                L += ["", f"### {x['ia']}, vez {x['vez']}", "", x["texto"] or f"(falhou: {x['erro']})"]
+    return "\n".join(L) + "\n"
 
 
 def base(rodada):
@@ -546,6 +558,7 @@ def cmd_relatorio(a, pasta):
     texto = relatorio_md(n, atual, s, ant, mud)
     (pr / f"{atual['data']}.md").write_text(texto, encoding="utf-8")
     (pr / f"{atual['data']}.html").write_text(relatorio_html(n, atual, s, mud), encoding="utf-8")
+    (pr / f"{atual['data']}-respostas.md").write_text(respostas_md(atual), encoding="utf-8")
     print(texto, end="")
     return 0
 
