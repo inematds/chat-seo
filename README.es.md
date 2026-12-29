@@ -37,7 +37,7 @@ Este kit te sirve para descubrir a quién recomienda la IA cuando el cliente pre
 **Las piezas principales**
 
 - **[Medidor](kit/ciclo.py)**: les hace las preguntas a las IA, cuenta quién aparece, señala nombres que no registraste y guarda las páginas leídas y citadas.
-- **[Informe](kit/ciclo.py)**: muestra tu número, quién aparece en tu lugar y las páginas en las que te conviene estar, en texto y en una página para el navegador, con todas las respuestas completas al final.
+- **[Informe](kit/ciclo.py)**: muestra tu número, quién aparece en tu lugar y las páginas donde podrías aparecer, en texto y en una página para el navegador, con todas las respuestas completas al final.
 - **[Diario de cambios](kit/ciclo.py)**: guarda lo que cambiaste y solo da el resultado después de dos rondas.
 - **[Lector de páginas](kit/ler.py)**: dice cuánto texto ve un robot en tu sitio, sin abrir el navegador.
 
@@ -101,7 +101,7 @@ PATH=/usr/local/bin:/usr/bin:/bin:/home/VOCE/.local/bin
 | 1 | Contar de qué trata el negocio y aprobar las preguntas | `/ia-comecar` | 🧠 |
 | 2 | Medir | `python3 kit/ciclo.py perguntar` | ⚙️ |
 | 3 | Leer el informe y elegir hasta tres acciones | `/ia-medir` | 🧠 |
-| 4 | Verificar si la página es legible | `python3 kit/ler.py <endereço>` | ⚙️ |
+| 4 | Verificar si la página es legible | `python3 kit/ler.py <dirección>` | ⚙️ |
 | 5 | Preparar la página que responde | `/ia-corrigir` | 🧠 |
 | 6 | Preparar los mensajes | `/ia-contato` | 🧠 |
 | 7 | Publicar y enviar | — | 🙋 |

@@ -670,7 +670,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <details><summary>Where can you get real questions?</summary><p>From messages, emails, phone calls, and the front counter. Google Search Console, Google's free dashboard for website owners, also shows what people searched for before they got to you.</p></details>
 <details><summary>What should you leave out of the question?</summary><p>Names, phone numbers, or any customer data. The questions are sent to the AIs.</p></details>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> a taxi driver who is new in town doesn't ask about Joe's restaurant. They ask where to get a good meal nearby.</p>
+<p class="analogia"><b>Like in everyday life:</b> a taxi driver who is new in town doesn't ask about João's restaurant. They ask where to get a good meal nearby.</p>
 <p class="guarde"><span>Remember this</span> Test the question asked by someone who doesn't know you yet.</p>
 </article>
 
@@ -731,7 +731,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </ol>
 <div class="quiz"><h4>Check that it’s clear</h4>
 <p>Davi’s website looks great on a phone, but the test found 12 words. What is the first step?</p>
-<div class="ops"><button type="button" data-q="the new text could be invisible too.">Write more text for the site</button><button type="button" data-q="that’s cheating and can get the site dropped from search.">Add a hidden message for the AI</button><button type="button" data-q="ok|Right. Without that, many bots see an almost empty page.">Ask for the text to come already in the page</button></div>
+<div class="ops"><button type="button" data-q="the new text could be invisible too.">Write more text for the site</button><button type="button" data-q="that’s cheating and can get the site dropped from search.">Add a hidden message for the AI</button><button type="button" data-q="ok|Right. Without that, many bots see an almost empty page.">Ask for the text to be in the page when it loads</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Going deeper</h4>
 <details><summary>Do all bots ignore JavaScript?</summary><p>We can’t say that anymore. JavaScript is the program that builds parts of the page in the browser. In late 2024, Vercel found that bots from OpenAI, Anthropic, and Perplexity didn’t run it. Since September 2026, there have been signs that some of OpenAI’s do. Don’t count on it.</p></details>
@@ -790,9 +790,9 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <h4>See what the kit says at each point</h4>
 <div class="ops" data-grupo role="group" aria-label="How many rounds after the change"><button type="button" data-ver="a">1 round</button><button type="button" data-ver="b">2 good rounds</button><button type="button" data-ver="c">Up, then down</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="a"><h5><code>too early (1 of 2 rounds after the change)</code></h5><p>Even if the number went up. Wait for the next one.</p></div>
-<div class="cx" data-caso="b"><h5><code>improved and held (0% → 67% → 67%)</code></h5><p>An example using the kit's made-up bakery. Keep going this way.</p></div>
-<div class="cx" data-caso="c"><h5><code>no clear change</code></h5><p>It didn't hold. Try something else or wait for more data.</p></div>
+<div class="cx" data-caso="a"><h5><code>cedo demais (1 de 2 rodadas depois da mudança)</code> (too early)</h5><p>Even if the number went up. Wait for the next one.</p></div>
+<div class="cx" data-caso="b"><h5><code>melhorou e se manteve (0% → 67% → 67%)</code> (improved and held)</h5><p>An example using the kit's made-up bakery. Keep going this way.</p></div>
+<div class="cx" data-caso="c"><h5><code>sem mudança clara</code> (no clear change)</h5><p>It didn't hold. Try something else or wait for more data.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">How to do it</p>
@@ -866,7 +866,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <section id="custos"><div class="wrap">
 <p class="kicker">How much it costs</p>
 <h2>What is free and what uses AI</h2>
-<p class="sub">The guide and the kit are free. To measure, you need to already have a Claude Code or Codex subscription: check the price on the official website. The kit does not use any service that charges per question; it uses up your plan's usage limit.</p>
+<p class="sub">The guide and the kit are free. To measure, you need to already have a Claude Code or Codex subscription: check the price on the official website. The kit does not use any service that charges per question; it counts toward your plan's usage limit.</p>
 <div class="cu-g">
 <div class="cu-c"><h3>🧠 AI by subscription</h3><p>Answers the measurement questions, interviews you, and writes the drafts. Uses your plan's limit.</p></div>
 <div class="cu-c"><h3>⚙️ Program on your computer</h3><p>Counts the answers, builds the report, compares the weeks, and checks that the page is readable. Uses no AI.</p></div>
@@ -874,12 +874,12 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 <div class="cu-t"><table>
 <tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where you change the model</th></tr>
-<tr><td data-l="Etapa">Interview and list of questions</td><td data-l="Quem faz">🧠 Claude Code or Codex</td><td data-l="O que gasta">your plan's limit</td><td data-l="Onde se troca o modelo">the model in the open conversation</td></tr>
-<tr><td data-l="Etapa">Asking the AIs the questions</td><td data-l="Quem faz">🧠 Claude Code and, if you like, Codex</td><td data-l="O que gasta">plan limit: 10 questions, 3 times, makes 30 answers per AI</td><td data-l="Onde se troca o modelo">each program's default model; <code>MEDIR_CODEX_HOME</code> uses a Codex login just for measuring</td></tr>
-<tr><td data-l="Etapa">Report and weekly comparison</td><td data-l="Quem faz">⚙️ program</td><td data-l="O que gasta">nothing</td><td data-l="Onde se troca o modelo">uses no model</td></tr>
-<tr><td data-l="Etapa">Checking that the page is readable</td><td data-l="Quem faz">⚙️ program</td><td data-l="O que gasta">nothing</td><td data-l="Onde se troca o modelo">uses no model</td></tr>
-<tr><td data-l="Etapa">Draft of the page and the messages</td><td data-l="Quem faz">🧠 Claude Code or Codex</td><td data-l="O que gasta">your plan's limit</td><td data-l="Onde se troca o modelo">the model in the open conversation</td></tr>
-<tr><td data-l="Etapa">Approving, publishing, and sending</td><td data-l="Quem faz">🙋 you</td><td data-l="O que gasta">your time</td><td data-l="Onde se troca o modelo">uses no model</td></tr>
+<tr><td data-l="Etapa">Interview and list of questions</td><td data-l="Quem faz">🧠 Claude Code or Codex</td><td data-l="What it uses">your plan's limit</td><td data-l="Where you change the model">the model in the open conversation</td></tr>
+<tr><td data-l="Etapa">Asking the AIs the questions</td><td data-l="Quem faz">🧠 Claude Code and, if you like, Codex</td><td data-l="What it uses">plan limit: 10 questions, 3 times, makes 30 answers per AI</td><td data-l="Where you change the model">each program's default model; <code>MEDIR_CODEX_HOME</code> uses a Codex login just for measuring</td></tr>
+<tr><td data-l="Etapa">Report and weekly comparison</td><td data-l="Quem faz">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where you change the model">uses no model</td></tr>
+<tr><td data-l="Etapa">Checking that the page is readable</td><td data-l="Quem faz">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where you change the model">uses no model</td></tr>
+<tr><td data-l="Etapa">Draft of the page and the messages</td><td data-l="Quem faz">🧠 Claude Code or Codex</td><td data-l="What it uses">your plan's limit</td><td data-l="Where you change the model">the model in the open conversation</td></tr>
+<tr><td data-l="Etapa">Approving, publishing, and sending</td><td data-l="Quem faz">🙋 you</td><td data-l="What it uses">your time</td><td data-l="Where you change the model">uses no model</td></tr>
 </table></div>
 <p class="cu-n">To use less, measure only the most important questions or use just one AI.</p>
 </div></section>

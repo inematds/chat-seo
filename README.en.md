@@ -26,7 +26,7 @@ At the end, tell me how many answers I appeared in, who appeared instead of me, 
 
 ## How much it costs
 
-The guide and the kit are free. To measure, you need to already have a Claude Code or Codex subscription: check the price on the official website. There is no per-question charge and no API key; measuring uses up your plan's usage limit (10 questions, 3 times each, is 30 answers per AI).
+The guide and the kit are free. To measure, you need to already have a Claude Code or Codex subscription: check the price on the official website. There is no per-question charge and no API key; measuring counts toward your plan's usage limit (10 questions, 3 times each, is 30 answers per AI).
 
 ## What's in the kit
 
@@ -99,7 +99,7 @@ PATH=/usr/local/bin:/usr/bin:/bin:/home/VOCE/.local/bin
 | 1 | Describe your business and approve the questions | `/ia-comecar` | 🧠 |
 | 2 | Measure | `python3 kit/ciclo.py perguntar` | ⚙️ |
 | 3 | Read the report and pick up to three actions | `/ia-medir` | 🧠 |
-| 4 | Check whether your page is readable | `python3 kit/ler.py <endereço>` | ⚙️ |
+| 4 | Check whether your page is readable | `python3 kit/ler.py <address>` | ⚙️ |
 | 5 | Prepare the page that answers the question | `/ia-corrigir` | 🧠 |
 | 6 | Prepare the messages | `/ia-contato` | 🧠 |
 | 7 | Publish and send | — | 🙋 |
