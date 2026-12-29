@@ -460,7 +460,11 @@ def relatorio_html(negocio, rodada, s, mudancas):
                   for u, x in s["alvos"][:8]) or "<li>nenhuma</li>"
     mud = "".join(f"<tr><td>{e(m['data'])}</td><td>{e(m['mudanca'])}</td><td><b>{e(v)}</b><br>{e(d)}</td></tr>"
                   for m, (v, d) in mudancas)
-    nov = ("<p class='n'>Outros nomes que a IA destacou: " + e(", ".join(f"{n} ({v})" for n, v in s["novos"][:8])) + "</p>") if s["novos"] else ""
+    nov = ("<p class='n'>Outros nomes que a IA destacou: " + e(", ".join(f"{n} ({v})" for n, v in s["novos"])) + "</p>") if s["novos"] else ""
+    nov += "<p class='n'>Nome sem destaque pode ficar fora daqui. <a href='#respostas'>Ver todas as respostas</a></p>"
+    inteiras = "".join(f"<details><summary>{e(p['pergunta'])}</summary>" + "".join(
+        f"<h3>{e(x['ia'])}, vez {x['vez']}</h3><pre>{e(x['texto'] or 'falhou: ' + x['erro'])}</pre>" for x in rodada["respostas"] if x["id"] == p["id"])
+        + "</details>" for p in rodada["perguntas"])
     falhas = f"<p class='n'>{s['falhas']} de {s['total']} perguntas falharam e ficaram fora da conta.</p>" if s["falhas"] else ""
     return f"""<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quem a IA indica: {e(negocio['nome'])}</title><style>
@@ -472,12 +476,14 @@ h2{{margin:44px 0 14px;font-size:26px}}h3{{margin:0 0 6px;font-size:19px}}.g{{fo
 .nos u{{background:#FACC15}}.nos span{{color:#FACC15;font-weight:700}}section.t{{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}}
 article{{background:#16161c;border:1px solid #2a2a33;border-radius:14px;padding:18px}}ul{{margin:0;padding-left:20px}}li{{overflow-wrap:anywhere;margin:4px 0}}
 em{{color:#FACC15;font-style:normal;font-size:14px}}table{{width:100%;border-collapse:collapse}}td{{border-top:1px solid #2a2a33;padding:10px 8px;vertical-align:top}}td:first-child{{white-space:nowrap}}
+a{{color:#FACC15}}details{{border-top:1px solid #2a2a33;padding:12px 0}}summary{{cursor:pointer;font-weight:700}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#d4d4d8}}
 </style><main><p class="n">{e(negocio['nome'])} · rodada de {e(rodada['data'])}</p>
 <h1>Quando o cliente não diz o seu nome, a IA indicou você em</h1><div class="g">{g['apareceu']} de {g['n']}</div>{falhas}
 <h2>Quem a IA indica</h2>{''.join(barra(n, v, g['n'], nos) for n, v, nos in quem)}
 {nov}<h2>Onde você some, e o que a IA leu</h2><section class="t">{lac}</section>
 <h2>Páginas para você entrar</h2><ul>{alv}</ul>
 {'<h2>O que você mudou</h2><table>' + mud + '</table>' if mud else ''}
+<h2 id="respostas">Todas as respostas, inteiras</h2>{inteiras}
 <p class="n" style="margin-top:44px">A resposta muda a cada vez: olhe a tendência entre rodadas. Ninguém garante que uma IA vá indicar você.</p>
 </main></html>
 """

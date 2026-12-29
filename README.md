@@ -35,7 +35,7 @@ Este kit serve para você descobrir quem a IA indica quando o cliente pergunta e
 **As peças principais**
 
 - **[Medidor](kit/ciclo.py)**: faz as perguntas às IAs, conta quem aparece, aponta nomes que você não cadastrou e guarda as páginas lidas e citadas.
-- **[Relatório](kit/ciclo.py)**: mostra o seu número, quem aparece no seu lugar e as páginas para você entrar, em texto e em página para o navegador, com as respostas inteiras ao lado.
+- **[Relatório](kit/ciclo.py)**: mostra o seu número, quem aparece no seu lugar e as páginas para você entrar, em texto e em página para o navegador, com todas as respostas inteiras no fim.
 - **[Diário de mudanças](kit/ciclo.py)**: guarda o que você mudou e só dá o resultado depois de duas rodadas.
 - **[Leitor de página](kit/ler.py)**: diz quanto texto um robô vê no seu site, sem abrir navegador.
 

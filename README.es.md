@@ -6,7 +6,7 @@
 
 ## Qué es
 
-**Que te recomienden** es un kit gratuito para quien tiene un negocio y quiere saber si la IA menciona su nombre cuando un cliente pregunta. Les hace a las IA las preguntas de tu cliente, cuenta en cuántas respuestas apareces, muestra quién aparece en tu lugar y qué páginas leyó la IA. Después te ayuda a corregir: borrador de tu página, mensajes para las páginas de otros y la verificación de lo que dio resultado. Necesitas la suscripción de Claude Code o de Codex, IA que modifican archivos y ejecutan programas con tu permiso.
+**Que te recomienden** es un kit gratuito para quien tiene un negocio y quiere saber si la IA dice su nombre cuando un cliente pregunta. Les hace a las IA las preguntas de tu cliente, cuenta en cuántas respuestas apareces, muestra quién aparece en tu lugar y qué páginas leyó la IA. Después ayuda a corregir: borrador de tu página, mensajes para las páginas de otros y la verificación de lo que dio resultado. Necesitas la suscripción de Claude Code o de Codex, IA que trabajan con archivos y ejecutan programas con tu permiso.
 
 ## 📖 Guía de uso
 
@@ -30,27 +30,27 @@ Al final, dime en cuántas respuestas aparecí, quién apareció en mi lugar y q
 
 La guía y el kit son gratuitos. Para medir, necesitas tener ya una suscripción de Claude Code o de Codex: consulta el precio en el sitio oficial. No hay cobro por pregunta ni clave de API; la medición consume el límite de uso de tu plan (10 preguntas, 3 veces cada una, son 30 respuestas por IA).
 
-## Qué trae el kit
+## Qué incluye el kit
 
-Este kit sirve para que descubras a quién recomienda la IA cuando el cliente pregunta y trabajes para ser uno de esos nombres. Para eso, recibes:
+Este kit te sirve para descubrir a quién recomienda la IA cuando el cliente pregunta y trabajar para ser uno de esos nombres. Para eso, recibes:
 
 **Las piezas principales**
 
-- **[Medidor](kit/ciclo.py)**: hace las preguntas a las IA, cuenta quién aparece, señala nombres que no registraste y guarda las páginas leídas y citadas.
-- **[Informe](kit/ciclo.py)**: muestra tu número, quién aparece en tu lugar y las páginas en las que deberías estar, en texto y en una página para el navegador.
+- **[Medidor](kit/ciclo.py)**: les hace las preguntas a las IA, cuenta quién aparece, señala nombres que no registraste y guarda las páginas leídas y citadas.
+- **[Informe](kit/ciclo.py)**: muestra tu número, quién aparece en tu lugar y las páginas en las que te conviene estar, en texto y en una página para el navegador, con todas las respuestas completas al final.
 - **[Diario de cambios](kit/ciclo.py)**: guarda lo que cambiaste y solo da el resultado después de dos rondas.
 - **[Lector de páginas](kit/ler.py)**: dice cuánto texto ve un robot en tu sitio, sin abrir el navegador.
 
 **Lo que viene incluido**
 
-- **[Cuatro skills](.claude/skills/)**: `ia-comecar`, `ia-medir`, `ia-corrigir` e `ia-contato`. Una skill es un guion que tu IA sigue.
+- **[Cuatro skills](.claude/skills/)**: `ia-comecar`, `ia-medir`, `ia-corrigir` y `ia-contato`. Una skill es un guion que tu IA sigue.
 - **[Ejemplo completo](exemplo/)**: una panadería inventada, para ver el ciclo entero sin gastar IA.
 - **[Playbook](PLAYBOOK.es.md)**: cómo armar todo desde cero, con los pedidos y las verificaciones.
-- **[Pruebas automáticas](testes/)**: 33 casos que verifican las cuentas del kit.
+- **[Pruebas automáticas](testes/)**: 34 casos que verifican las cuentas del kit.
 
 ## Kits hermanos
 
-- **[Aparece en las IA](https://inematds.github.io/kit-apareca-nas-ias/guia/es/)**: verifica si los robots de búsqueda y de IA pueden entrar en tu sitio.
+- **[Aparece en las IA](https://inematds.github.io/kit-apareca-nas-ias/guia/es/)**: verifica si los robots de búsqueda y de IA pueden entrar a tu sitio.
 - **[Empresa en ChatGPT](https://inematds.github.io/empresa-no-chatgpt/guia/es/)**: registro de la empresa en la central de ChatGPT.
 - **[Presencia en la IA](https://inematds.github.io/presenca-na-ia/guia/es/)**: el mismo tema como servicio para otras empresas.
 
@@ -62,9 +62,9 @@ Requisitos previos: Python 3.10 o más reciente (solo la biblioteca estándar) y
 
 ```bash
 git clone https://github.com/inematds/chat-seo && cd chat-seo
-python3 -m unittest discover -s testes      # 33 pruebas, sin IA y sin internet
-bash exemplo/rodar.sh                       # el ciclo entero con la panadería inventada
-cp exemplo/negocio.json exemplo/perguntas.csv .   # reemplázalos con tus datos
+python3 -m unittest discover -s testes      # 34 pruebas, sin IA y sin internet
+bash exemplo/rodar.sh                       # el ciclo completo con la panadería inventada
+cp exemplo/negocio.json exemplo/perguntas.csv .   # reemplaza con tus datos
 python3 kit/ciclo.py conferir
 python3 kit/ciclo.py perguntar --teste --prioridade alta --vezes 1   # prueba rápida
 python3 kit/ciclo.py perguntar              # la ronda: cada pregunta 3 veces en Claude Code
@@ -77,9 +77,9 @@ python3 kit/ciclo.py relatorio
 | `--vezes 3` | cuántas veces repetir cada pregunta |
 | `--prioridade alta` | solo las preguntas más importantes |
 | `--teste` | guarda en `testes-rapidos/`, fuera de la cuenta |
-| `--substituir` | vuelve a hacer la ronda de hoy |
+| `--substituir` | rehace la ronda de hoy |
 
-**Archivos de tu negocio** (quedan solo en tu computadora, el `.gitignore` los protege): `negocio.json`, `perguntas.csv`, `mudancas.csv`, `rodadas/`, `relatorios/`.
+**Archivos de tu negocio** (quedan solo en tu computadora, `.gitignore` los protege): `negocio.json`, `perguntas.csv`, `mudancas.csv`, `rodadas/`, `relatorios/`.
 
 **Codex limpio:** si tu Codex abre archivos de la computadora antes de responder, la respuesta se descarta, porque sabría quién eres. Inicia una sesión solo para medir: `CODEX_HOME=~/.codex-medir codex login` y ejecuta con `MEDIR_CODEX_HOME=~/.codex-medir`.
 
@@ -90,7 +90,7 @@ PATH=/usr/local/bin:/usr/bin:/bin:/home/VOCE/.local/bin
 0 8 * * 1 cd /home/VOCE/chat-seo && python3 kit/ciclo.py perguntar >> rodada.log 2>&1; python3 kit/ciclo.py relatorio >> rodada.log 2>&1
 ```
 
-**Límites:** Claude Code y Codex no son el ChatGPT de tu cliente; el número muestra la tendencia. Gemini y Perplexity quedan fuera de esta versión. Mejorar después de un cambio no prueba que ese cambio haya sido la causa. Nadie garantiza una recomendación.
+**Límites:** Claude Code y Codex no son el ChatGPT de tu cliente; el número muestra la tendencia. Gemini y Perplexity quedan fuera de esta versión. Mejorar después de un cambio no prueba que ese cambio haya sido la causa. Nadie garantiza que te recomienden.
 
 ## El proceso, de principio a fin
 

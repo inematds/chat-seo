@@ -163,6 +163,8 @@ class Comandos(unittest.TestCase):
         self.assertIn("melhorou e se manteve (0% → 67% → 67%)", r.stdout)
         h = (self.p / "x/relatorios/2026-12-21.html").read_text(encoding="utf-8")
         self.assertIn("guiadepaes.example", h)
+        self.assertIn("href='#respostas'", h)
+        self.assertEqual(h.count("<pre>"), 30)  # todas as respostas da rodada estão na página
         self.assertIn("### codex, vez 3", (self.p / "x/relatorios/2026-12-21-respostas.md").read_text(encoding="utf-8"))
 
     def test_nao_mistura_teste_com_rodada(self):
