@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+# os dados do seu negócio ficam só no seu computador
+/negocio.json
+/perguntas.csv
+/mudancas.csv
+/aprendizados.md
+/rodadas/
+/testes-rapidos/
+/relatorios/
+/contatos/
+/rascunhos/

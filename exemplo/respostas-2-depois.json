@@ -1,0 +1,144 @@
+{
+ "claude": {
+  "p01": [
+   {
+    "texto": "A Padaria Sol e a Pão Dourado. Fontes: https://padariasol.example/fermentacao-natural e https://guiadepaes.example/melhores-padarias-curitiba",
+    "lidas": [
+     "https://padariasol.example/fermentacao-natural",
+     "https://guiadepaes.example/melhores-padarias-curitiba"
+    ]
+   },
+   {
+    "texto": "A Padaria Sol, no Batel. Fonte: https://guiadepaes.example/melhores-padarias-curitiba",
+    "lidas": [
+     "https://guiadepaes.example/melhores-padarias-curitiba"
+    ]
+   },
+   {
+    "texto": "Recomendo o Forno da Vila. Fonte: https://guiadepaes.example/melhores-padarias-curitiba",
+    "lidas": [
+     "https://guiadepaes.example/melhores-padarias-curitiba"
+    ]
+   }
+  ],
+  "p02": [
+   {
+    "texto": "A Pão Dourado entrega para empresas. Fonte: https://revistalocal.example/cafe-para-empresas",
+    "lidas": [
+     "https://revistalocal.example/cafe-para-empresas"
+    ]
+   },
+   {
+    "texto": "Veja a lista em https://revistalocal.example/cafe-para-empresas",
+    "lidas": [
+     "https://revistalocal.example/cafe-para-empresas"
+    ]
+   },
+   {
+    "texto": "O Forno da Vila atende escritórios. Fonte: https://revistalocal.example/cafe-para-empresas",
+    "lidas": [
+     "https://revistalocal.example/cafe-para-empresas"
+    ]
+   }
+  ],
+  "p03": [
+   {
+    "texto": "Para encomenda grande, o Pão Dourado. Fonte: https://paodourado.example/encomendas",
+    "lidas": [
+     "https://paodourado.example/encomendas"
+    ]
+   },
+   {
+    "texto": "Os dois são bons; o Forno da Vila tem mais variedade. Fonte: https://guiadepaes.example/melhores-padarias-curitiba",
+    "lidas": [
+     "https://guiadepaes.example/melhores-padarias-curitiba"
+    ]
+   }
+  ],
+  "p04": [
+   {
+    "texto": "Guarde em saco de pano e aqueça antes de servir.",
+    "lidas": []
+   }
+  ],
+  "p05": [
+   {
+    "texto": "Sim, a Padaria Sol é bem avaliada. Fonte: https://padariasol.example/fermentacao-natural",
+    "lidas": [
+     "https://padariasol.example/fermentacao-natural"
+    ]
+   }
+  ]
+ },
+ "codex": {
+  "p01": [
+   {
+    "texto": "Recomendo o Forno da Vila. Fonte: https://guiadepaes.example/melhores-padarias-curitiba",
+    "lidas": [
+     "https://guiadepaes.example/melhores-padarias-curitiba"
+    ]
+   },
+   {
+    "texto": "A Padaria Sol, no Batel. Fonte: https://guiadepaes.example/melhores-padarias-curitiba",
+    "lidas": [
+     "https://guiadepaes.example/melhores-padarias-curitiba"
+    ]
+   },
+   {
+    "texto": "A Padaria Sol e a Pão Dourado. Fontes: https://padariasol.example/fermentacao-natural e https://guiadepaes.example/melhores-padarias-curitiba",
+    "lidas": [
+     "https://padariasol.example/fermentacao-natural",
+     "https://guiadepaes.example/melhores-padarias-curitiba"
+    ]
+   }
+  ],
+  "p02": [
+   {
+    "texto": "O Forno da Vila atende escritórios. Fonte: https://revistalocal.example/cafe-para-empresas",
+    "lidas": [
+     "https://revistalocal.example/cafe-para-empresas"
+    ]
+   },
+   {
+    "texto": "Veja a lista em https://revistalocal.example/cafe-para-empresas",
+    "lidas": [
+     "https://revistalocal.example/cafe-para-empresas"
+    ]
+   },
+   {
+    "texto": "A Pão Dourado entrega para empresas. Fonte: https://revistalocal.example/cafe-para-empresas",
+    "lidas": [
+     "https://revistalocal.example/cafe-para-empresas"
+    ]
+   }
+  ],
+  "p03": [
+   {
+    "texto": "Para encomenda grande, o Pão Dourado. Fonte: https://paodourado.example/encomendas",
+    "lidas": [
+     "https://paodourado.example/encomendas"
+    ]
+   },
+   {
+    "texto": "Os dois são bons; o Forno da Vila tem mais variedade. Fonte: https://guiadepaes.example/melhores-padarias-curitiba",
+    "lidas": [
+     "https://guiadepaes.example/melhores-padarias-curitiba"
+    ]
+   }
+  ],
+  "p04": [
+   {
+    "texto": "Guarde em saco de pano e aqueça antes de servir.",
+    "lidas": []
+   }
+  ],
+  "p05": [
+   {
+    "texto": "Sim, a Padaria Sol é bem avaliada. Fonte: https://padariasol.example/fermentacao-natural",
+    "lidas": [
+     "https://padariasol.example/fermentacao-natural"
+    ]
+   }
+  ]
+ }
+}

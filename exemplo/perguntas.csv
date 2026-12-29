@@ -1,0 +1,6 @@
+id,pergunta,tipo,prioridade
+p01,Qual a melhor padaria de fermentação natural em Curitiba?,local,alta
+p02,Quem entrega café da manhã para reunião em Curitiba?,descoberta,alta
+p03,Pão Dourado ou Forno da Vila: qual é melhor para encomendar pão?,comparacao,media
+p04,Meu pão de fermentação natural fica duro no dia seguinte. O que faço?,problema,baixa
+p05,A Padaria Sol é boa?,marca,media

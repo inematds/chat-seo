@@ -1,0 +1,14 @@
+{
+  "nome": "Padaria Sol",
+  "apelidos": ["Padaria do Sol"],
+  "sites": ["padariasol.example", "instagram.com/padariasol"],
+  "cidade": "Curitiba",
+  "vende": "pão de fermentação natural e café da manhã",
+  "para_quem": "moradores do bairro e escritórios que pedem café para reunião",
+  "provas": ["212 avaliações no Google", "aberta desde 2014"],
+  "confunde_com": ["Hotel Sol"],
+  "concorrentes": [
+    {"nome": "Pão Dourado", "apelidos": ["Panificadora Pão Dourado"], "sites": ["paodourado.example"]},
+    {"nome": "Forno da Vila", "apelidos": [], "sites": ["fornodavila.example"]}
+  ]
+}
