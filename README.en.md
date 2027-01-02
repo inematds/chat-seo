@@ -12,6 +12,8 @@
 
 Full guide: **https://inematds.github.io/chat-seo/guia/en/** · Build it from scratch: **[PLAYBOOK.en.md](PLAYBOOK.en.md)**
 
+🎬 **[Watch the video (4 min, in Portuguese)](https://www.youtube.com/watch?v=rKiA0ukn71Y)**
+
 ## Ask your AI
 
 Open Claude Code or Codex in a folder of yours and paste:

@@ -12,6 +12,8 @@
 
 Guía completa: **https://inematds.github.io/chat-seo/guia/es/** · Construir desde cero: **[PLAYBOOK.es.md](PLAYBOOK.es.md)**
 
+🎬 **[Mira el video (4 min, en portugués)](https://www.youtube.com/watch?v=rKiA0ukn71Y)**
+
 ## Pídeselo a tu IA
 
 Antes de empezar: el programa y las skills hablan portugués.

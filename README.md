@@ -12,6 +12,8 @@
 
 Guia completo: **https://inematds.github.io/chat-seo/guia/** · Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)**
 
+🎬 **[Veja em vídeo (4 min)](https://www.youtube.com/watch?v=rKiA0ukn71Y)**
+
 ## Peça para a sua IA
 
 Abra o Claude Code ou o Codex numa pasta sua e cole:
